@@ -196,6 +196,7 @@ def evaluate_flow():
 # -----------------------------
 @flow(name="all")
 def all_flow():
+    fetch_project()
     install_dependencies()
     format_code()
     check_quality()
