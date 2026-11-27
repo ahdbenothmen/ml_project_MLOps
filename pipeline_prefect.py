@@ -21,6 +21,18 @@ BASE_DIR = Path(__file__).resolve().parent
 # -----------------------------
 # TASK 1 : Installer les dépendances
 # -----------------------------
+REPO_URL = "https://github.com/ahdbenothmen/ml_project_MLOps.git"
+
+
+@task(name="Récupérer le projet (git)")
+def fetch_project():
+    if (BASE_DIR / ".git").exists():
+        cmd = ["git", "-C", str(BASE_DIR), "pull", "--ff-only"]
+    else:
+        cmd = ["git", "clone", REPO_URL, str(BASE_DIR)]
+    subprocess.run(cmd, check=True)
+
+
 @task(name="Installer les dépendances")
 def install_dependencies():
     requirements = BASE_DIR / "requirements.txt"
