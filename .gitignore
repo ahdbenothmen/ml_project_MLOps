@@ -1,0 +1,17 @@
+venv/
+venv_prefect/
+__pycache__/
+.ipynb_checkpoints/
+mlruns/
+mlflow.db
+models/
+reports/
+*.pyc
+requirements_backup.txt
+Untitled.ipynb
+src/data_validation.py
+tests/test_data_validation.py
+requirements_backup.txt
+Untitled.ipynb
+src/data_validation.py
+tests/test_data_validation.py
