@@ -57,10 +57,13 @@ CODE_TARGETS = [
     str(BASE_DIR / "src" / "train.py"),
     str(BASE_DIR / "src" / "evaluation.py"),
     str(BASE_DIR / "src" / "visualization.py"),
+    str(BASE_DIR / "app.py"),
+    str(BASE_DIR / "src" / "prediction.py"),
 ]
 TEST_TARGETS = [
     str(BASE_DIR / "tests" / "test_preprocessing.py"),
     str(BASE_DIR / "tests" / "test_security.py"),
+    str(BASE_DIR / "tests" / "test_api.py"),
 ]
 
 
@@ -80,6 +83,7 @@ def check_quality():
 
 @task(name="Sécurité du code (bandit)")
 def check_security():
+
     _run(["bandit", "-q", "-ll", *CODE_TARGETS])
 
 
@@ -224,6 +228,32 @@ def all_flow():
 
 
 # -----------------------------
+# Atelier 4 : Lancer l'API FastAPI
+# -----------------------------
+@task(name="Lancer l'API (uvicorn)")
+def launch_api(host="127.0.0.1", port=8001):
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "app:app",
+            "--host",
+            host,
+            "--port",
+            str(port),
+        ],
+        check=True,
+        cwd=BASE_DIR,
+    )
+
+
+@flow(name="api")
+def api_flow():
+    launch_api()
+
+
+# -----------------------------
 # Lancement depuis le terminal
 # -----------------------------
 if __name__ == "__main__":
@@ -231,7 +261,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
-        "--flow", choices=["all", "train", "evaluate", "code"], default="all"
+        "--flow", choices=["all", "train", "evaluate", "code", "api"], default="all"
     )
 
     args = parser.parse_args()
@@ -247,3 +277,6 @@ if __name__ == "__main__":
 
     elif args.flow == "code":
         code_flow()
+
+    elif args.flow == "api":
+        api_flow()

@@ -15,3 +15,5 @@ requirements_backup.txt
 Untitled.ipynb
 src/data_validation.py
 tests/test_data_validation.py
+.pytest_cache/
+uvicorn.log
